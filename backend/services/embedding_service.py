@@ -37,52 +37,52 @@ def generate_query_embedding(
 
 
 
-# from sentence_transformers import SentenceTransformer
+from sentence_transformers import SentenceTransformer
 
-# MODEL_NAME = "all-MiniLM-L6-v2"
+MODEL_NAME = "all-MiniLM-L6-v2"
 
-# embedding_model = None
-
-
-# def get_embedding_model():
-#     global embedding_model
-
-#     if embedding_model is None:
-#         embedding_model = SentenceTransformer(
-#             MODEL_NAME
-#         )
-
-#     return embedding_model
+embedding_model = None
 
 
-# def generate_embeddings(chunks: list):
+def get_embedding_model():
+    global embedding_model
 
-#     if not chunks:
-#         return []
+    if embedding_model is None:
+        embedding_model = SentenceTransformer(
+            MODEL_NAME
+        )
 
-#     model = get_embedding_model()
-
-#     chunk_texts = [
-#         chunk["text"]
-#         for chunk in chunks
-#     ]
-
-#     embeddings = model.encode(
-#         chunk_texts,
-#         convert_to_numpy=True,
-#         show_progress_bar=False
-#     )
-
-#     return embeddings
+    return embedding_model
 
 
-# def generate_query_embedding(question: str):
+def generate_embeddings(chunks: list):
 
-#     model = get_embedding_model()
+    if not chunks:
+        return []
 
-#     query_embedding = model.encode(
-#         [question],
-#         convert_to_numpy=True
-#     )
+    model = get_embedding_model()
 
-#     return query_embedding
+    chunk_texts = [
+        chunk["text"]
+        for chunk in chunks
+    ]
+
+    embeddings = model.encode(
+        chunk_texts,
+        convert_to_numpy=True,
+        show_progress_bar=False
+    )
+
+    return embeddings
+
+
+def generate_query_embedding(question: str):
+
+    model = get_embedding_model()
+
+    query_embedding = model.encode(
+        [question],
+        convert_to_numpy=True
+    )
+
+    return query_embedding
