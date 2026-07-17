@@ -5,20 +5,20 @@ import faiss
 from fastapi import FastAPI, File, UploadFile
 from pydantic import BaseModel
 
-from backend.services.pdf_processor import (
+from services.pdf_processor import (
     extract_text_from_pdf,
 )
 
-from backend.services.text_chunker import (
+from services.text_chunker import (
     create_chunks,
 )
 
-from backend.services.embedding_service import (
+from services.embedding_service import (
     generate_embeddings,
     generate_query_embedding,
 )
 
-from backend.services.vector_store import (
+from services.vector_store import (
     save_to_vector_store,
     search_vector_store,
     delete_document_from_vector_store,
@@ -26,12 +26,12 @@ from backend.services.vector_store import (
     METADATA_PATH
 )
 
-from backend.services.llm_service import (
+from services.llm_service import (
     generate_answer,
     generate_document_summary,
 )
 
-from backend.services.document_service import (
+from services.document_service import (
     generate_file_hash,
     is_duplicate_document,
     register_document,
