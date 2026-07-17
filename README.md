@@ -39,7 +39,7 @@ This project was built to understand how Retrieval-Augmented Generation (RAG) wo
 - FAISS
 
 ### PDF Processing
-- PyMuPDF (fitz)
+- PyPDF
 
 ### Programming Language
 - Python
