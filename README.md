@@ -7,7 +7,7 @@ Users can upload multiple PDF documents, ask questions, and generate summaries. 
 This project was built to understand how Retrieval-Augmented Generation (RAG) works using FastAPI, FAISS, Hugging Face embeddings, and Streamlit.
 
 ---
-
+## Live Demo - https://prathamx11-careerlens-ai-frontendapp-lezqkb.streamlit.app/
 ## ✨ Features
 
 - 📄 Upload PDF documents
